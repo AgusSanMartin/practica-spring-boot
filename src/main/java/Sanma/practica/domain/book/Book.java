@@ -1,6 +1,7 @@
 package Sanma.practica.domain.book;
 
 import Sanma.practica.domain.author.Author;
+import Sanma.practica.domain.publisher.Publisher;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,6 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -30,6 +32,10 @@ public class Book {
             inverseJoinColumns = @JoinColumn(name = "author_id")
     )
     private Set<Author> authors = new HashSet<>();
+
+    @ManyToOne
+    private Publisher publisher;
+
 
     public Book() {
     }
@@ -66,11 +72,18 @@ public class Book {
         this.authors = authors;
     }
 
-    
+    public Publisher getPublisher() {
+        return publisher;
+    }
+
+    public void setPublisher(Publisher publisher) {
+        this.publisher = publisher;
+    }
 
     @Override
     public String toString() {
-        return "Book [id=" + id + ", title=" + title + ", isbn13=" + isbn13 + ", authors=" + authors + "]";
+        return "Book [id=" + id + ", title=" + title + ", isbn13=" + isbn13 + ", authors=" + authors
+                + ", publisher=" + (publisher == null ? null : publisher.getPublisherName()) + "]";
     }
 
     @Override
